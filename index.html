@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linkroot·Studio (in-progress version) | Public engagement, user research and science communication</title>
+  <meta name="claude:search" content="A one-page website for a small design studio that does science communication, learning design and public outreach. Sections ask questions: what I do, who I serve, what I've done, how I do it, who I am and how we start, with a fine clay line that grows down the page as you scroll. Light limestone and charcoal bands with clay accents, like a portfolio landing page.">
+  <meta name="description" content="Linkroot Studio designs science communication, learning and outreach for public agencies, museums, learning centers and research groups. Based in Florida.">
+  <meta name="theme-color" content="#eee6d7">
+  <meta property="og:title" content="Linkroot·Studio">
+  <meta property="og:description" content="Public outreach, rooted in research. Based in Florida.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+  <style>
+    /*
+      VOICE: warm, quiet, grounded, in daylight. Few words; generous space; motion only to guide the eye.
+      IDEA: a cut face of Florida limestone after dark, with clay roots linking through the layers.
+      PICTURE: one root starts behind the solid header bar, in line with Linkroot·Studio, and grows down a left-hand spine as you scroll, with a gentle
+        wobble: past a dot beside each heading, through the numbered steps, past the
+        photo, ending at How do we start (built in the script at the end). All content sits one indent in from that spine.
+      COLOUR and TYPE: light limestone ground (#eee6d7) alternating with charcoal bands (soft gradient around #33302a, no texture).
+        ONE clay (#c8643f) for every accent: line, dots, icons, buttons, rings. Small text stays charcoal or limestone. Newsreader light, DM Sans, DM Mono.
+      LAYOUT: a full-screen opening, then tall dark bands with long pauses between them; content up to 72rem.
+
+      CONTRAST (checked): clay #c8643f is 3.2:1 on #eee6d7 and 3.1-3.4:1 on the charcoal bands, so it is used for marks and large text only.
+        #14120e on clay 4.8:1 (button text), #f5f1ea on clay 3.5:1 (large numerals only).
+      MOTION: sections fade up as they scroll in; the root follows the scroll both ways; hovers ease. All off under
+        prefers-reduced-motion, and everything is visible if scripts don't run.
+
+      ASSET SLOTS: each <figure class="slot" data-asset="..."> is a place for one image.
+      Replace its inner <span> with <img src="assets/FILENAME" alt="...">.
+      LOGO: full icon (assets/logo-mark.jpg) in header and footer; the dot in the wordmark is assets/logo-dot.png.
+      TEXTURE: assets/limestone.jpg is Marissa's limestone texture, laid over the dark ground in multiply at low strength.
+    */
+    :root {
+      color-scheme: light;
+      --ink0: #eee6d7; --ink1: #e8dfcf; --ink2: #f6f1e7; --card: #fbf8f2; --line: #d6cab5; --edge: #a89c86;
+      --head: #14120e; --body: #33302a; --soft: #5c564c;
+      --clay: #c8643f; --accent: var(--clay); --black: #14120e;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --indent: 52px;
+      --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .16 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    @media (max-width: 640px) { :root { --indent: 44px; } }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; background: var(--ink0); }
+    body { margin: 0; background: var(--grain), linear-gradient(rgba(238, 230, 215, .86), rgba(238, 230, 215, .86)), url("assets/limestone.jpg") 0 0 / 1400px auto repeat, var(--ink0); background-blend-mode: normal; color: var(--body); font: 400 1.0625rem/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    ::selection { background: var(--clay); color: #fbf8f2; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+    @media (hover: hover) and (pointer: fine) { body { background-attachment: scroll, scroll, fixed; } }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--head); color: var(--black); padding: .5rem 1rem; z-index: 50; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .wrap { max-width: 80rem; margin: 0 auto; padding: 0 max(3vw, 1rem); }
+    .label { font: 400 .85rem/1.4 "DM Mono", ui-monospace, monospace; letter-spacing: .04em; color: var(--soft); margin: 0 0 1rem; }
+    h1, h2, h3 { font-family: "Newsreader", Georgia, serif; color: var(--head); text-wrap: balance; margin: 0; }
+    h1, h2 { font-weight: 300; letter-spacing: -.01em; }
+    h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; margin-bottom: 2.25rem; }
+    h3 { font-weight: 400; font-size: 1.3rem; line-height: 1.2; }
+    em { font-style: italic; color: var(--accent); }
+
+    /* Header: a solid bar with a soft blur from the top of the page (the class "solid" is set in the markup) */
+    .top { position: fixed; inset: 0 0 auto; z-index: 20; padding: 1.1rem 0; transition: background .5s var(--ease), border-color .5s, padding .5s var(--ease); border-bottom: 1px solid transparent; }
+    .top.solid { background: rgba(238, 230, 215, .88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-color: var(--line); padding: .7rem 0; }
+    .top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .wordmark { display: inline-block; padding-left: 20px; color: var(--head); text-decoration: none; font: 400 1.45rem/1 "Newsreader", Georgia, serif; white-space: nowrap; }
+    .logo-dot { display: inline-block; width: .17em; height: .17em; margin: 0 .07em; vertical-align: baseline; filter: brightness(.82) saturate(1.15); }
+    .logo-mark { width: 44px; height: 44px; border-radius: 6px; margin-right: .7rem; flex: none; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.75rem; align-items: center; }
+    nav a { position: relative; color: var(--head); text-decoration: none; font-weight: 500; font-size: .95rem; display: inline-block; padding: .55rem 0; }
+    nav a:not(.talk)::after { content: ""; position: absolute; left: 0; right: 0; bottom: .3rem; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: right; transition: transform .5s var(--ease); }
+    nav a:not(.talk):hover::after, nav a:not(.talk):focus-visible::after { transform: scaleX(1); transform-origin: left; }
+    .menu-btn { display: none; }
+    @media (max-width: 860px) {
+      .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; background: none; border: 1px solid var(--edge); border-radius: 999px; color: var(--head); cursor: pointer; }
+      .menu-btn span, .menu-btn span::before { display: block; width: 18px; height: 1.5px; background: currentColor; position: relative; transition: transform .4s var(--ease); }
+      .menu-btn span::before { content: ""; position: absolute; top: 6px; }
+      .menu-btn span { transform: translateY(-3px); }
+      .menu-btn[aria-expanded=true] span { transform: rotate(45deg); }
+      .menu-btn[aria-expanded=true] span::before { transform: translateY(-6px) rotate(-90deg); }
+      .navbox { display: flex; align-items: center; gap: .6rem; }
+      nav ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem max(5vw, 1.25rem) 1.25rem; background: rgba(238, 230, 215, .97); border-bottom: 1px solid var(--line); display: none; }
+      nav.open ul { display: flex; }
+      nav ul a { padding: .85rem 0; font-size: 1.1rem; }
+      nav li.cta { display: none; }
+      .navbox .talk { order: -1; }
+    }
+    @media (min-width: 861px) { .navbox > .talk { display: none; } }
+    @media (max-width: 440px) {
+      .wordmark { font-size: 1.25rem; }
+      .navbox .talk { padding: .5rem .85rem; font-size: .9rem; }
+    }
+
+    /* Buttons: pill, outline at rest; fill slides up on hover */
+    .buttons { display: flex; gap: .75rem; flex-wrap: wrap; }
+    .btn { position: relative; overflow: hidden; isolation: isolate; display: inline-flex; align-items: center; gap: .6rem; min-height: 48px; padding: .7rem 1.4rem; border-radius: 999px; font: 500 1rem/1 "DM Sans", sans-serif; text-decoration: none; border: 1px solid var(--head); color: var(--head); background: transparent; cursor: pointer; transition: color .45s var(--ease), border-color .45s; }
+    .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--head); transform: translateY(101%); transition: transform .55s var(--ease); }
+    .btn:hover, .btn:focus-visible { color: #f5f1ea; }
+    .btn:hover::before, .btn:focus-visible::before { transform: translateY(0); }
+    .btn.primary { background: var(--clay); border-color: var(--clay); color: #14120e; }
+    .btn .arrow { transition: transform .45s var(--ease); }
+    .btn:hover .arrow { transform: translateX(4px); }
+    nav a.talk { padding: .6rem 1.1rem; min-height: 44px; font-size: .95rem; }
+
+    /* Opening: the limestone face after dark, roots drawing through it */
+    /* About half the old gap between the header bar and the headline */
+    .hero { position: relative; display: flex; align-items: flex-end; padding: calc(5.5rem + clamp(3rem, 16vh, 10rem)) 0 clamp(4rem, 10vh, 7rem); overflow: hidden; }
+    .hero .stone { position: absolute; inset: 0; background: radial-gradient(90% 70% at 72% 26%, rgba(255, 255, 255, .35), rgba(255, 255, 255, 0) 70%); }
+    .hero .wrap { width: 100%; }
+    h1 { font-size: clamp(2.9rem, 8.4vw, 6.6rem); line-height: .98; max-width: 12ch; margin-bottom: 1.6rem; }
+    h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; }
+    h1 .ln > span { display: inline-block; }
+    .lede { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--body); max-width: 32rem; margin: 0 0 2rem; }
+    .scroll-cue { position: absolute; right: max(5vw, 1.25rem); bottom: clamp(3rem, 8vh, 6rem); font: 400 .8rem "DM Mono", monospace; color: var(--soft); writing-mode: vertical-rl; display: flex; align-items: center; gap: .8rem; }
+    .scroll-cue::after { content: ""; width: 1px; height: 3.5rem; background: linear-gradient(var(--accent), transparent); }
+    @media (max-width: 700px) { .scroll-cue { display: none; } .hero { padding-top: calc(5rem + clamp(2rem, 8vh, 4rem)); } }
+
+    section.band { padding: clamp(5rem, 12vw, 9.5rem) 0; position: relative; --halo: rgba(238, 230, 215, .9); }
+    main .band > .wrap, .hero .wrap { padding-left: calc(max(3vw, 1rem) + var(--indent)); }
+    .alt { --halo: rgba(232, 223, 206, .9); }
+
+    /* The root: one line that grows down the page as you scroll, header to header.
+       It sits under the content; text gets a soft dark halo so the line fades behind it. */
+    body { position: relative; }
+    .rootline { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; overflow: visible; }
+    .rootline path { fill: none; stroke: var(--clay); stroke-linecap: round; stroke-linejoin: round; }
+    .rootline .twig { stroke-width: 1; opacity: .55; }
+    .rootline .knot { fill: var(--clay); stroke: none; transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform .7s var(--ease); }
+    .rootline .knot.on { transform: scale(1); }
+    .rootline .bloom { fill: none; stroke: var(--clay); stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+    .rootline .bloom.on { animation: pulse 2.6s cubic-bezier(.2, .6, .35, 1) infinite; }
+    .rootline .bloom.late.on { animation-delay: 1.3s; }
+    @keyframes pulse { 0% { opacity: .75; transform: scale(.45); } 100% { opacity: 0; transform: scale(1.9); } }
+    main .wrap, .hero .wrap { position: relative; z-index: 2; }
+    .path li.lit b { border-color: var(--clay); box-shadow: 0 0 0 6px rgba(200, 100, 63, .18); }
+    /* Charcoal bands: every other section, a soft gradient with no texture */
+    .alt, .deep { --head: #f5f1ea; --body: #e6dfd2; --soft: #c9c0b0; --line: rgba(245, 241, 234, .16); --edge: rgba(245, 241, 234, .34); --ink0: #2e2b26; --ink1: #3a3630; --ink2: rgba(245, 241, 234, .05); --card: rgba(245, 241, 234, .09); background: linear-gradient(165deg, #3b3731 0%, #33302a 50%, #2a2722 100%); color: var(--body); }
+    .alt .slot::before { opacity: .1; }
+
+    /* Services */
+    .marks { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5rem 1.5rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .marks li { text-align: center; }
+    .marks svg { width: 100%; max-width: 156px; aspect-ratio: 1; display: block; margin: 0 auto 1.1rem; overflow: visible; }
+    .marks .art g { stroke: var(--clay); }
+    .marks .art > circle { fill: var(--clay); }
+    .marks .ring { fill: var(--ink2); stroke: var(--line); stroke-width: 1; transition: stroke .6s var(--ease), fill .6s; }
+    .marks .art { transition: transform .7s var(--ease); transform-origin: 60px 60px; }
+    .marks li:hover .ring { stroke: var(--clay); fill: var(--card); }
+    .marks li:hover .art { transform: scale(1.06) rotate(-3deg); }
+    @media (max-width: 760px) { .marks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marks svg { max-width: 116px; } }
+    .who { margin: 4rem 0 0; border-block: 1px solid var(--line); padding: 1.1rem 0; overflow: hidden; color: var(--soft); font-size: 1rem; }
+    .who .lead { font: 400 .85rem "DM Mono", monospace; color: var(--soft); margin-right: 1.5rem; }
+    .who .track { display: flex; width: max-content; }
+    .who .set { display: flex; align-items: center; white-space: nowrap; padding-right: 1.5rem; }
+    .who .set span.dot { color: var(--clay); padding: 0 1.25rem; }
+    .who .item { font: 300 1.5rem/1.2 "Newsreader", serif; color: var(--head); }
+
+    /* Past work */
+    .work { display: grid; gap: 2.5rem 1.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 72rem; align-items: start; }
+    @media (max-width: 900px) { .work { grid-template-columns: minmax(0, 1fr); max-width: 32rem; } }
+    .before { margin: 2.5rem 0 0; max-width: 44rem; color: var(--soft); }
+    .before b { color: var(--head); font-weight: 500; }
+    /* Placeholders for proof still to come: dashed frame and a small tag */
+    .work .todo .slot { border-style: dashed; border-color: var(--edge); }
+    .tag { display: inline-block; width: fit-content; font: 400 .75rem/1.3 "DM Mono", monospace; color: var(--soft); border: 1px dashed var(--edge); border-radius: 999px; padding: .2rem .65rem; }
+
+    /* Who I help: one card per audience, with what they need and what I make */
+    .aud { display: grid; gap: 1.5rem; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 72rem; align-items: start; }
+    @media (max-width: 1000px) { .aud { grid-template-columns: minmax(0, 1fr); max-width: 40rem; } }
+    .aud-note { max-width: 40rem; margin: 2rem 0 0; color: var(--soft); }
+    /* Three audience groups, each a card that opens to show what they need and what I make */
+    .aud details { background: var(--ink2); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 3vw, 1.9rem); transition: border-color .5s var(--ease), background .5s; interpolate-size: allow-keywords; }
+    .aud details:hover, .aud details[open] { border-color: var(--clay); background: var(--card); }
+    .aud summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 1rem; align-items: start; }
+    .aud summary::-webkit-details-marker { display: none; }
+    .aud summary::before { content: "+"; grid-row: span 2; display: grid; place-items: center; width: 32px; height: 32px; margin-top: .1rem; border-radius: 50%; border: 1px solid var(--edge); color: var(--accent); font: 400 1.1rem "DM Sans", sans-serif; transition: transform .5s var(--ease), border-color .5s; }
+    .aud details[open] summary::before { transform: rotate(45deg); border-color: var(--clay); }
+    .aud details::details-content { height: 0; overflow: clip; opacity: 0; transition: height .5s var(--ease), opacity .5s, content-visibility .5s allow-discrete; }
+    .aud details[open]::details-content { height: auto; opacity: 1; }
+    .aud h3 { font-size: 1.6rem; }
+    .aud .for { display: block; color: var(--soft); margin: .45rem 0 0; font-size: .98rem; }
+    .aud .more { padding: 1.3rem 0 0 calc(32px + 1rem); }
+    @media (max-width: 640px) { .aud .more { padding-left: 0; } }
+    .aud .need { margin: 0 0 1.3rem; }
+    .aud .need b { color: var(--head); font-weight: 500; }
+    .aud ul { list-style: none; margin: 0; padding: 1.2rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .6rem; }
+    .aud li { position: relative; padding-left: 1.4rem; color: var(--head); }
+    .aud li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+    .work article { display: flex; flex-direction: column; gap: .8rem; }
+    .slot { margin: 0; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; position: relative; background: var(--ink2); border: 1px solid var(--line); display: grid; place-items: center; transition: border-color .6s var(--ease); }
+    .slot::before { content: ""; position: absolute; inset: 0; background: url("assets/limestone.jpg") center / cover; opacity: .22; transition: transform 1.2s var(--ease), opacity .6s; }
+    .slot img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease); }
+    .slot > span { position: relative; font: 400 .8rem "DM Mono", monospace; color: #33302a; background: rgba(251, 248, 242, .88); border: 1px solid var(--line); padding: .35rem .75rem; border-radius: 999px; }
+    .work article:hover .slot { border-color: var(--clay); }
+    .work article:hover .slot::before { transform: scale(1.05); opacity: .3; }
+    .work article:hover .slot img { transform: scale(1.04); }
+    .work h3 { margin-top: .5rem; }
+    .work .meta { font-size: .95rem; color: var(--soft); margin: 0; }
+    .more-work { margin: 2rem 0 0; }
+
+    /* In-progress version of the work section: one panel with a quiet clay stripe along the top */
+    .wip { max-width: 52rem; border: 1px dashed var(--edge); border-radius: 18px; overflow: hidden; background: var(--ink2); }
+    .wip-band { height: 10px; background: repeating-linear-gradient(-45deg, var(--clay) 0 12px, transparent 12px 24px); opacity: .55; }
+    .wip-body { padding: clamp(1.4rem, 3.5vw, 2.4rem); }
+    .wip h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 300; margin-bottom: .6rem; }
+    .wip-lede { margin: 0 0 1.4rem; max-width: 36rem; }
+    .wip-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+    .wip-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name tag" "what tag"; column-gap: 1.25rem; row-gap: .15rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .wip-name { grid-area: name; font: 400 1.2rem/1.25 "Newsreader", Georgia, serif; color: var(--head); }
+    .wip-what { grid-area: what; color: var(--soft); font-size: .95rem; }
+    .wip-list .tag { grid-area: tag; white-space: nowrap; }
+    @media (max-width: 560px) { .wip-list li { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "name" "what"; row-gap: .4rem; } }
+    .wip-ask { margin: 1.4rem 0 0; }
+
+    /* Process */
+    .path { list-style: none; padding: 0; margin: 0 0 0 calc(-1 * var(--indent)); display: grid; gap: 2rem; max-width: calc(40rem + var(--indent)); position: relative; }
+    .path li { display: grid; grid-template-columns: var(--indent) minmax(0, 1fr); column-gap: 1rem; align-items: center; position: relative; }
+    .path h3 { align-self: end; }
+    .path b { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto; border-radius: 50%; background: var(--ink0); border: 1px solid var(--clay); font: 300 1.4rem "Newsreader", serif; color: var(--head); position: relative; transition: background .5s var(--ease), color .5s, border-color .6s var(--ease), box-shadow .6s var(--ease); }
+    .path li:hover b { background: var(--accent); color: #f5f1ea; border-color: var(--accent); }
+    .path p { margin: .25rem 0 0; color: var(--soft); font-size: .98rem; align-self: start; }
+    @media (max-width: 640px) { .path b { width: 44px; height: 44px; font-size: 1.2rem; } .path { gap: 1.6rem; } }
+
+    /* Tech policy */
+    .policy-intro { max-width: 40rem; margin: -1rem 0 2.25rem; color: var(--body); font-size: 1.2rem; }
+    /* The plus sits out on the spine, in line with the heading dots and the numbered steps */
+    .policy summary::before { content: "+"; position: absolute; left: calc(-1.3rem - 1px - var(--indent) / 2 - 15px); top: calc(50% - 15px); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--edge); background: var(--ink1); color: var(--accent); font: 400 1.05rem "DM Sans", sans-serif; text-shadow: none; transition: transform .5s var(--ease), border-color .6s var(--ease), box-shadow .6s var(--ease); }
+
+    /* About: photo at the indent with the name beside it; the root curves round the photo's right side */
+    .about { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 30rem); grid-template-areas: "pic head" "pic bio"; column-gap: clamp(2.75rem, 5vw, 4rem); row-gap: 1rem; justify-content: start; align-items: center; }
+    .about .portrait { grid-area: pic; }
+    .about-head { grid-area: head; align-self: end; }
+    .about .bio { grid-area: bio; align-self: start; margin: 0; font-size: 1.2rem; color: var(--body); }
+    .about .slot { aspect-ratio: 1; border-radius: 50%; }
+    .about .portrait { border: 3px solid var(--clay); background: var(--ink2); }
+    .about .portrait::before { display: none; }
+    .about .portrait a { display: block; width: 100%; height: 100%; border-radius: 50%; }
+    .about .portrait a:hover img { transform: scale(1.04); }
+    .about .label { margin-bottom: .6rem; }
+    .band .about h2 { text-align: left; margin-bottom: 0; }
+    .about .name { font: 300 clamp(1.6rem, 3.2vw, 2.2rem)/1.1 "Newsreader", Georgia, serif; color: var(--head); margin: .6rem 0 0; }
+    @media (max-width: 640px) {
+      .about { grid-template-columns: 120px minmax(0, 1fr); grid-template-areas: "pic head" "bio bio"; column-gap: 2rem; row-gap: 4rem; }
+      .about-head { align-self: center; }
+      .about h2 { font-size: 2rem; }
+    }
+
+    /* Forms */
+    .field { display: grid; gap: .4rem; margin-bottom: 1.1rem; }
+    .field label, fieldset legend { font-weight: 500; color: var(--head); }
+    .field .opt { font-weight: 400; color: var(--soft); }
+    .two { display: grid; gap: 0 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 640px) { .two { grid-template-columns: minmax(0, 1fr); } }
+    input[type=text], input[type=email], textarea { font: inherit; font-size: 1rem; color: var(--head); background: var(--ink0); border: 1px solid var(--edge); border-radius: 10px; padding: .7rem .9rem; min-height: 48px; width: 100%; transition: border-color .4s var(--ease), box-shadow .4s; }
+    input:hover, textarea:hover { border-color: var(--soft); }
+    input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(200, 100, 63, .3); }
+    textarea { min-height: 8.5rem; resize: vertical; }
+    fieldset { border: 0; padding: 0; margin: 0 0 1.25rem; }
+    fieldset legend { margin-bottom: .6rem; padding: 0; }
+    .panel { --head: #14120e; --accent: var(--clay); --edge: #a89c86; --ink0: #eee6d7; --soft: #5c564c; --body: #33302a; --line: #d6cab5; --card: #fffdf9; --ink2: #f6f1e7; background: #fbf8f2; color: var(--body); border: 1px solid #d6cab5; border-radius: 20px; padding: clamp(1.3rem, 3.5vw, 2.4rem); max-width: 46rem; margin: 0; box-shadow: 0 30px 80px -40px rgba(51, 48, 42, .35); }
+    .choices { display: grid; gap: .55rem; }
+    .choices label { display: flex; gap: .75rem; align-items: center; min-height: 48px; padding: .65rem .95rem; border: 1px solid var(--line); border-radius: 12px; background: var(--ink2); cursor: pointer; transition: border-color .4s var(--ease), background .4s; }
+    .choices label:hover { border-color: var(--edge); }
+    .choices label:has(input:checked) { border-color: var(--accent); background: var(--card); }
+    .choices input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; flex: none; }
+    .choices strong { font: 400 1.15rem/1.2 "Newsreader", serif; color: var(--head); }
+    .choices span { color: var(--soft); }
+    .hp { position: absolute; left: -9999px; }
+    .form-status { margin: .9rem 0 0; color: var(--head); font-weight: 500; }
+    .form-status:empty { display: none; }
+    .form-alt { margin: .9rem 0 0; font-size: .95rem; color: var(--soft); }
+    .form-alt a { color: var(--accent); }
+    .signup { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; max-width: 38rem; margin: 0; }
+    .signup .field { flex: 1 1 16rem; margin: 0; }
+    .signup .form-status { flex-basis: 100%; }
+    .news-intro { max-width: 38rem; margin: -1rem 0 2rem; font-size: 1.2rem; }
+    #contact h2 { font-size: clamp(2.6rem, 7vw, 5rem); }
+
+    footer { background: #e3d9c7; padding: 3rem 0 3.5rem; font-size: .92rem; border-top: 3px solid var(--clay); }
+    footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; color: var(--soft); }
+    footer .logo-mark { width: 32px; height: 32px; margin-right: .7rem; vertical-align: middle; }
+
+    /* Motion. Only runs when scripts run and the viewer hasn't asked for less motion. */
+    .motion [data-r] { opacity: 0; transform: translateY(28px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+    .motion [data-r].in { opacity: 1; transform: none; }
+    .motion h1 .ln > span { transform: translateY(105%); transition: transform 1.2s var(--ease); transition-delay: calc(.15s + var(--i, 0) * 120ms); }
+    .motion .loaded h1 .ln > span { transform: none; }
+    .motion .hero [data-h] { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: calc(.55s + var(--i, 0) * 120ms); }
+    .motion .loaded [data-h] { opacity: 1; transform: none; }
+    .motion [data-f] { opacity: 0; transition: opacity 1.2s var(--ease); }
+    .motion [data-f].in { opacity: 1; }
+    .motion .who .track { animation: drift 48s linear infinite; }
+    .who:hover .track, .who:focus-within .track { animation-play-state: paused; }
+    @keyframes drift { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; }
+      .rootline .bloom.on { opacity: .5; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="rootline" aria-hidden="true" focusable="false"></svg>
+
+  <header class="top solid" id="top-bar">
+    <div class="wrap">
+      <a class="wordmark" href="#top" aria-label="Linkroot Studio, home">Linkroot<img class="logo-dot" src="assets/logo-dot.png" alt="" width="160" height="160">Studio</a>
+      <nav aria-label="Main" class="navbox" id="nav">
+        <a class="btn talk" href="#contact">Let's talk</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span></button>
+        <ul id="nav-list">
+          <li><a href="#services">What I do</a></li>
+          <li><a href="#deliverables">Who I serve</a></li>
+          <li><a href="#work">Past work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#about">About</a></li>
+          <li class="cta"><a class="btn talk" href="#contact">Let's talk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="stone" aria-hidden="true"></div>
+      <div class="wrap">
+        <h1><span class="ln"><span style="--i:0">Public outreach,</span></span><span class="ln"><span style="--i:1"><em>rooted</em> in research.</span></span></h1>
+        <p class="lede" data-h style="--i:0">I design science communication, learning and outreach that help experts reach the people their work affects, from public conservation research to AI safety.</p>
+        <div class="buttons" data-h style="--i:1">
+          <a class="btn primary" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#deliverables">See what I make</a>
+        </div>
+      </div>
+      <span class="scroll-cue" aria-hidden="true">Scroll</span>
+    </div>
+
+    <section class="band" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title" data-f>What do I do?</h2>
+        <ul class="marks">
+          <li data-r style="--i:0">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><circle cx="42" cy="50" r="9"/><circle cx="78" cy="50" r="9"/><path d="M26 84c2-12 10-18 16-18s14 6 16 18M62 84c2-12 10-18 16-18s14 6 16 18"/></g><circle cx="60" cy="32" r="5" fill="#a8604a"/></g></svg>
+            <h3>Audience research</h3>
+          </li>
+          <li data-r style="--i:1">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><path d="M30 40h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H50l-12 10v-10h-8a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z"/><path d="M40 52h24M40 60h16"/></g><circle cx="88" cy="38" r="5" fill="#a8604a"/></g></svg>
+            <h3>Science communication and outreach</h3>
+          </li>
+          <li data-r style="--i:2">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><rect x="28" y="34" width="64" height="38" rx="4"/><path d="M46 72v20M74 72v20M38 46c6-6 12 6 18 0M38 58h28"/></g><circle cx="80" cy="50" r="5" fill="#a8604a"/></g></svg>
+            <h3>Interpretive and visual design</h3>
+          </li>
+          <li data-r style="--i:3">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><path d="M60 30v14M60 76v14M30 60h14M76 60h14M40 40l9 9M71 71l9 9M80 40l-9 9M49 71l-9 9"/><circle cx="60" cy="60" r="10"/></g><circle cx="60" cy="60" r="4" fill="#a8604a"/></g></svg>
+            <h3>Learning design and AI literacy</h3>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DRAFT (Dec 8): three audience groups Marissa picked. AI safety sits inside research and mission-driven groups. Wording for Marissa to confirm. -->
+    <section class="band alt" id="deliverables" aria-labelledby="deliverables-title">
+      <div class="wrap">
+        <h2 id="deliverables-title" data-f>Who do I serve?</h2>
+        <p class="policy-intro" data-r>I connect subject matter experts with the people their work affects.</p>
+        <div class="aud">
+          <details data-r style="--i:0">
+            <summary><h3>Public agencies</h3><span class="for">State, county and city government, parks, utilities and extension offices</span></summary>
+            <div class="more">
+            <p class="need"><b>What you need:</b> Clear and accurate ways to share your programs and research with the public, and training that keeps your staff current.</p>
+            <ul>
+              <li>Public-facing guides, maps and publications</li>
+              <li>Outreach campaigns, tested with the people you serve</li>
+              <li>AI literacy training for staff</li>
+              <li>Staff training on design tools and communication products</li>
+              <li>Courses built in learning management systems</li>
+            </ul>
+            </div>
+          </details>
+          <details data-r style="--i:1">
+            <summary><h3>Museums and learning centers</h3><span class="for">Museums, nature centers, libraries, science centers and environmental education sites</span></summary>
+            <div class="more">
+            <p class="need"><b>What you need:</b> Exhibits and materials that help visitors understand what they see and remember it after they leave.</p>
+            <ul>
+              <li>Interpretive signs, panels and exhibits</li>
+              <li>Visitor guides, maps and trail materials</li>
+              <li>Diagrams, infographics and visual explainers</li>
+              <li>Learning programs for school groups and visitors</li>
+              <li>Audience research with your visitors</li>
+            </ul>
+            </div>
+          </details>
+          <details data-r style="--i:2">
+            <summary><h3>Research and mission-driven groups</h3><span class="for">Universities, research labs, nonprofits and foundations, including AI safety organizations</span></summary>
+            <div class="more">
+            <p class="need"><b>What you need:</b> Your research needs to reach policymakers, the public and new talent, and your team has limited time to make that happen.</p>
+            <ul>
+              <li>Plain-language explainers and research summaries</li>
+              <li>Diagrams, infographics and visual explainers</li>
+              <li>Outreach and advocacy materials, tested with your audience</li>
+              <li>Learning design for training programs (ex: courses, curricula and onboarding)</li>
+              <li>Audience research before you launch</li>
+            </ul>
+            </div>
+          </details>
+        </div>
+        <p class="aud-note" data-r>Companies running a public campaign or outreach event are welcome too.</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="work-title">
+      <div class="wrap" id="work">
+        <h2 id="work-title" data-f>What have I done?</h2>
+        <!-- IN-PROGRESS VERSION (Dec 9): the work section shown as under construction, for Marissa to compare with the card layout. -->
+        <div class="wip" data-r>
+          <div class="wip-band" aria-hidden="true"></div>
+          <div class="wip-body">
+            <p class="label">Under construction</p>
+            <h3>Case studies are on their way.</h3>
+            <p class="wip-lede">I'm putting together write-ups of my newest work now. Here's what's coming first:</p>
+            <ul class="wip-list">
+              <li><span class="wip-name">Native Plants Feed Florida's Wildlife</span><span class="wip-what">Interpretive panel for Hernando Audubon (Chinsegut Conservation Center)</span><span class="tag">In progress</span></li>
+              <li><span class="wip-name">AI safety explainer</span><span class="wip-what">An AI safety topic for a general audience</span><span class="tag">Coming soon</span></li>
+              <li><span class="wip-name">Human-centered design for public services</span><span class="wip-what">Resource list and infographic from my workshop</span><span class="tag">Coming soon</span></li>
+            </ul>
+            <p class="wip-ask">Want to see examples sooner? <a href="#contact">Ask me</a> and I'll share what I can.</p>
+          </div>
+        </div>
+        <p class="before" data-r><b>Before Linkroot:</b> 11 years in public education and state government publications, including work at the Florida Fish and Wildlife Conservation Commission (FWC).</p>
+      </div>
+    </section>
+
+    <section class="band alt" id="process" aria-labelledby="process-title">
+      <div class="wrap">
+        <h2 id="process-title" data-f>How do I do it?</h2>
+        <p class="policy-intro" data-r>I follow the Stanford d.school's design thinking process on every project.</p>
+        <ol class="path" data-f>
+          <!-- Steps follow the Stanford d.school's five design thinking modes: Empathize, Define, Ideate, Prototype, Test. -->
+          <li><b>1</b><h3>Empathize</h3><p>Learn from the people it's for, in their own words</p></li>
+          <li><b>2</b><h3>Define</h3><p>Name the real need and what success looks like</p></li>
+          <li><b>3</b><h3>Ideate</h3><p>Explore lots of ideas before choosing one</p></li>
+          <li><b>4</b><h3>Prototype</h3><p>Make quick, rough versions to learn from</p></li>
+          <li><b>5</b><h3>Test</h3><p>Try them with real users, then refine</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- REMOVED (Dec 7): the "Intentional with every tool" tech policy section, at Marissa's request. -->
+    <template id="removed-tech-policy">
+        <div class="policy">
+          <details data-f style="--i:0"><summary>Your preference comes first</summary><p>Rather I don't use AI on your project? No problem: I won't.</p></details>
+          <details data-f style="--i:1"><summary>Transparent by default</summary><p>I'll tell you exactly where and how I use AI before we start.</p></details>
+          <details data-f style="--i:2"><summary>Tools for the tedious parts</summary><p>AI can help with time-consuming tasks (ex: early research), so my time goes to what matters most: human judgement, relationships and evaluating the work.</p></details>
+          <details data-f style="--i:3"><summary>Intentional off-screen too</summary><p>No smart watch, my phone goes into Bedtime mode, minimal social media, and I get news directly from the source.</p></details>
+          <details data-f style="--i:4"><summary>A seat at the table</summary><p>Creatives deserve a say in how we adapt to technology without losing what makes us human. Engaging with AI ethically gets us that seat. Opting out is a valid choice too.</p></details>
+          <details data-f style="--i:5"><summary>Following the data</summary><p>I'm always open to feedback and ideas. I also look at how artists adapted to past technology (printing, the camera, TV and computers).</p></details>
+        </div>
+    </template>
+
+    <section class="band" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about">
+          <figure class="slot portrait" data-f><a href="https://www.linkedin.com/in/marissaspratt" target="_blank" rel="noopener" aria-label="Marissa Spratt on LinkedIn (opens in a new tab)"><img src="assets/portrait.jpg" alt="" width="640" height="640"></a></figure>
+          <div class="about-head">
+            <h2 id="about-title" data-f>Who am I?</h2>
+            <p class="name" data-r>Marissa Spratt</p>
+          </div>
+          <p class="bio" data-r>I'm a learning designer and educator with 11 years in public education and state government publications. I have a master's in education and specialize in learning models that prepare people for the digital age. I design products and programs that build people, whether that's public understanding or training talent within an organization.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM: opens the visitor's email app with a message to hello@linkroot.studio (GitHub Pages can't send mail itself). -->
+    <section class="band alt" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" data-f>How do we start?</h2>
+        <form class="panel" id="contact-form" data-mail data-r action="mailto:hello@linkroot.studio" method="post" enctype="text/plain">
+          <fieldset>
+            <legend>What brings you here?</legend>
+            <div class="choices">
+              <label><input type="radio" name="topic" value="Outcome" checked><span><strong>I have an outcome in mind.</strong> I'm just not sure how to get there.</span></label>
+              <label><input type="radio" name="topic" value="Project idea"><span><strong>I have a project idea.</strong> I'd like help shaping and piloting it.</span></label>
+              <label><input type="radio" name="topic" value="Program"><span><strong>I want to go bigger.</strong> (ex: turning a pilot into an ongoing program)</span></label>
+              <label><input type="radio" name="topic" value="Something else"><span><strong>Something else.</strong> Tell me about it below.</span></label>
+            </div>
+          </fieldset>
+          <div class="two">
+            <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="field"><label for="c-org">Organization <span class="opt">(optional)</span></label><input id="c-org" name="organization" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="c-msg">Tell me a bit about it</label><textarea id="c-msg" name="message" required></textarea></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn primary" type="submit">Send message <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-alt">Sending opens your email app. You can also write to me directly at <a href="mailto:hello@linkroot.studio">hello@linkroot.studio</a>.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER: for now, opens the visitor's email app with a sign-up note to hello@linkroot.studio. Swap for Substack or another service later. -->
+    <section class="band" id="newsletter" aria-labelledby="news-title">
+      <div class="wrap">
+        <h2 id="news-title" data-f>Newsletter coming soon</h2>
+        <p class="news-intro" data-r>Leave your email and I'll let you know when it launches.</p>
+        <form class="signup" id="news-form" data-mail data-r action="mailto:hello@linkroot.studio" method="post" enctype="text/plain">
+          <div class="field">
+            <label for="news-email">Email</label>
+            <input id="news-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button class="btn primary" type="submit">Notify me</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Linkroot LLC, Florida</span>
+      <span>If something on this site doesn't work for you, please let me know.</span>
+    </div>
+  </footer>
+
+  <script>
+  {
+    // Forms open the visitor's email app with a message to hello@linkroot.studio.
+    const MAILTO = "hello@linkroot.studio";
+    function openMail(f, subject, lines) {
+      const url = "mailto:" + MAILTO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = url;
+      f.querySelector(".form-status").textContent = "Your email app should open with your message ready to send. If it doesn't, write to " + MAILTO + ".";
+    }
+    const cf = document.getElementById("contact-form");
+    if (cf) cf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (cf.elements.website.value) return; // bot trap
+      const v = function (n) { return (cf.elements[n].value || "").trim(); };
+      const lines = [
+        "What brings me here: " + v("topic"),
+        "Name: " + v("name"),
+        "Email: " + v("email")
+      ];
+      if (v("organization")) lines.push("Organization: " + v("organization"));
+      lines.push("", v("message"));
+      openMail(cf, "Linkroot inquiry: " + v("topic"), lines);
+    });
+    const nf = document.getElementById("news-form");
+    if (nf) nf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      openMail(nf, "Newsletter: please add me", ["Please add " + nf.elements.email.value.trim() + " to the Linkroot newsletter list."]);
+    });
+
+    // Header stays a solid bar from the top of the page down; the root starts behind it.
+
+    // Small-screen menu.
+    const nav = document.getElementById("nav");
+    const menuBtn = nav.querySelector(".menu-btn");
+    menuBtn.addEventListener("click", function () {
+      const open = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+    nav.querySelectorAll("ul a").forEach(function (a) {
+      a.addEventListener("click", function () { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); });
+    });
+
+    // Motion: only when the viewer hasn't asked for less of it.
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion");
+      const hero = document.querySelector(".hero");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add("loaded"); }); });
+      const revealer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add("in"); revealer.unobserve(en.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+      document.querySelectorAll("[data-r], [data-f]").forEach(function (el) { revealer.observe(el); });
+    }
+
+    // The root: one line that grows down the page with the scroll, from behind the header bar
+    // down a left-hand spine: past a dot beside each heading, through the numbered steps,
+    // past the photo, ending at "How do we start?" Built from the page's own
+    // layout, so it fits any width and never leaves the frame.
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.querySelector(".rootline");
+    let segs = [], marks = [], tip = 0, raf = 0, docH = 0, gLine = null, gDot = null;
+
+    function cubics(pts) {
+      const f = function (v) { return v.toFixed(1); };
+      const out = [];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        out.push(" C" + [p1.x + (p2.x - p0.x) / 6, p1.y + (p2.y - p0.y) / 6, p2.x - (p3.x - p1.x) / 6, p2.y - (p3.y - p1.y) / 6, p2.x, p2.y].map(f).join(" "));
+      }
+      return out;
+    }
+    function addSeg(d, w, cls, gate) {
+      const el = document.createElementNS(NS, "path");
+      el.setAttribute("d", d);
+      if (cls) el.setAttribute("class", cls);
+      el.style.strokeWidth = w;
+      gLine.appendChild(el);
+      const len = el.getTotalLength();
+      const n = Math.max(12, Math.ceil(len / 10));
+      const samp = [];
+      let ym = -Infinity;
+      for (let i = 0; i <= n; i++) {
+        const l = (len * i) / n;
+        ym = Math.max(ym, el.getPointAtLength(l).y);
+        samp.push([l, ym]);
+      }
+      el.style.strokeDasharray = len + " " + (len + 4);
+      el.style.strokeDashoffset = len;
+      segs.push({ el: el, len: len, samp: samp, gate: gate });
+    }
+    function addMark(el, y, cls) { marks.push({ el: el, y: y, cls: cls }); }
+    function addCircle(x, y, r, cls) {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", r);
+      c.setAttribute("class", cls);
+      gDot.appendChild(c);
+      addMark(c, y, "on");
+    }
+
+    function build() {
+      svg.textContent = "";
+      segs = []; marks = [];
+      gLine = svg.appendChild(document.createElementNS(NS, "g"));
+      gDot = svg.appendChild(document.createElementNS(NS, "g"));
+      svg.setAttribute("height", 0);
+      const W = document.documentElement.clientWidth;
+      docH = document.documentElement.scrollHeight;
+      svg.setAttribute("width", W); svg.setAttribute("height", docH);
+      svg.setAttribute("viewBox", "0 0 " + W + " " + docH);
+      const sy = window.scrollY;
+      const box = function (el) {
+        const r = el.getBoundingClientRect();
+        return { l: r.left, r: r.right, t: r.top + sy, b: r.bottom + sy, cx: (r.left + r.right) / 2, cy: (r.top + r.bottom) / 2 + sy, w: r.width };
+      };
+      const rootCss = getComputedStyle(document.documentElement);
+      const rem = parseFloat(rootCss.fontSize) || 16;
+      const indent = parseFloat(rootCss.getPropertyValue("--indent")) || 64;
+      const narrow = W < 700;
+      const ref = document.querySelector("#services .wrap");
+      const spine = box(ref).l + (parseFloat(getComputedStyle(ref).paddingLeft) || 92) - indent / 2;
+      // The wobble: two slow waves, never more than a few pixels either side of the spine.
+      const A1 = narrow ? 5 : 8.5, A2 = narrow ? 2 : 3;
+      const wob = function (y) { return A1 * Math.sin(y / 118 + 1.3) + A2 * Math.sin(y / 47 + 0.4); };
+      const sm = function (t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+      const h = function (id) { return document.getElementById(id); };
+      const headDot = function (el) {
+        const rg = document.createRange();
+        rg.selectNodeContents(el);
+        const r0 = rg.getClientRects()[0] || el.getBoundingClientRect();
+        return { x: spine, y: r0.top + sy + r0.height * 0.56 };
+      };
+
+      const pts = [], cuts = [];
+      const cut = function () { cuts.push(pts.length - 1); };
+      // Down the spine from the last point to B, wobbling gently; straight into each anchor.
+      function run(B, o) {
+        o = o || {};
+        const A = pts[pts.length - 1];
+        const span = B.y - A.y;
+        if (span > 0) {
+          const n = Math.floor(span / 28);
+          const sc = Math.min(110, span * 0.4);
+          const big = Math.min(1, span / 420);
+          for (let i = 1; i < n; i++) {
+            const y = A.y + (span * i) / n;
+            let e = sm(Math.min(y - A.y, B.y - y) / sc) * big;
+            let base = spine;
+            if (o.from) { const k = sm((y - A.y) / o.from); base = spine + (A.x - spine) * (1 - k); e *= k; }
+            pts.push({ x: base + e * wob(y), y: y });
+          }
+        }
+        pts.push(B);
+      }
+      function knot(P, r) { addCircle(P.x, P.y, r || 4.5, "knot"); }
+
+      // 1. From behind the solid header bar, in line with the start of Linkroot·Studio
+      const wm = document.querySelector(".wordmark").getBoundingClientRect();
+      const start = { x: wm.left + 6, y: 0 };
+      pts.push(start); cut();
+
+      // 2. Heading dots down the spine, through the numbered steps
+      const dServ = headDot(h("services-title"));
+      run(dServ, { from: 260 }); cut(); knot(dServ);
+      const dDeliv = headDot(h("deliverables-title"));
+      run(dDeliv); cut(); knot(dDeliv);
+      const dWork = headDot(h("work-title"));
+      run(dWork); cut(); knot(dWork);
+      const dProc = headDot(h("process-title"));
+      run(dProc); cut(); knot(dProc);
+      document.querySelectorAll(".path li").forEach(function (li) {
+        const b = box(li.querySelector("b"));
+        run({ x: b.cx, y: b.cy });
+        addMark(li, b.cy, "lit");
+      });
+      cut();
+
+      // 3. Straight down the spine, left of the photo, with a dot beside it
+      const pb = box(document.querySelector(".about .portrait"));
+      const dPic = { x: spine, y: pb.cy };
+      run(dPic); cut(); knot(dPic);
+
+      // 4. The end at "How do we start?" (the newsletter comes after, past the end of the root)
+      const dEnd = headDot(h("contact-title"));
+      run(dEnd); cut();
+
+      pts.forEach(function (p) { p.x = Math.min(W - 6, Math.max(6, p.x)); });
+      const cs = cubics(pts);
+      const w = narrow ? 0.7 : 0.8;
+      for (let k = 0; k < cuts.length - 1; k++) {
+        const a = cuts[k], b = cuts[k + 1];
+        if (b <= a) continue;
+        addSeg("M" + pts[a].x.toFixed(1) + " " + pts[a].y.toFixed(1) + cs.slice(a, b).join(""), w);
+      }
+      addCircle(dEnd.x, dEnd.y, 16, "bloom");
+      addCircle(dEnd.x, dEnd.y, 16, "bloom late");
+      knot(dEnd, 7);
+    }
+
+    function drawn(sg, t) {
+      if (sg.gate) return Math.min(1, Math.max(0, (t - sg.gate[0]) / (sg.gate[1] - sg.gate[0]))) * sg.len;
+      const s = sg.samp;
+      if (t <= s[0][1]) return 0;
+      if (t >= s[s.length - 1][1]) return sg.len;
+      let lo = 0, hi = s.length - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (s[m][1] <= t) lo = m; else hi = m; }
+      const a = s[lo], b = s[hi];
+      return a[0] + (b[0] - a[0]) * (b[1] > a[1] ? (t - a[1]) / (b[1] - a[1]) : 0);
+    }
+    function paint() {
+      segs.forEach(function (sg) { sg.el.style.strokeDashoffset = (sg.len - drawn(sg, tip)).toFixed(1); });
+      marks.forEach(function (m) { m.el.classList.toggle(m.cls, tip >= m.y); });
+    }
+    function target() {
+      if (calm) return docH + 1;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      return window.scrollY >= max - 4 ? docH + 1 : window.scrollY + window.innerHeight * 0.62;
+    }
+    function tick() {
+      const t = target(), diff = t - tip;
+      tip += Math.abs(diff) < 0.5 ? diff : diff * 0.08;
+      paint();
+      raf = Math.abs(t - tip) > 0.5 ? requestAnimationFrame(tick) : 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    function rebuild() {
+      try { build(); } catch (err) { svg.textContent = ""; segs = []; marks = []; return; }
+      if (calm) { tip = docH + 1; paint(); } else { paint(); kick(); }
+    }
+    let rt = 0;
+    const later = function () { clearTimeout(rt); rt = setTimeout(rebuild, 160); };
+    const sizer = new ResizeObserver(later);
+    sizer.observe(document.body);
+    window.addEventListener("scroll", kick, { passive: true });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(rebuild);
+    window.addEventListener("load", later);
+  }
+  </script>
+</body>
+</html>

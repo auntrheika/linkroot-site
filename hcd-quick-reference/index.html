@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HCD for State Public Services: Quick Reference</title>
+  <meta name="claude:search" content="A one-page quick reference to six readings on human-centered design for state public services, in reading order. A numbered row at the top jumps to each reading; each card has a small line drawing, what happened, why it matters and a link to the source, joined by a clay line that draws down the page as you scroll. Limestone ground with clay accents, like a printed reference sheet or annotated reading list.">
+  <meta name="description" content="Six readings on human-centered design for state public services, with what happened in each and why it matters.">
+  <meta name="theme-color" content="#eee6d7">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&display=swap" rel="stylesheet">
+  <style>
+    /*
+      VOICE: plain, quick, useful. A reference sheet, not a story about one.
+      IDEA: an annotated reading list: six cards in order, each joined to the next by Linkroot's clay root line.
+      PICTURE: a numbered row of the six readings at the top (each jumps to its card), then the cards, with a line that draws down as you scroll.
+      COLOUR and TYPE: Linkroot brand: limestone #eee6d7, charcoal #33302a, one clay #c8643f for marks only. Newsreader light, DM Sans, DM Mono.
+      LAYOUT: one column of cards up to 52rem beside a numbered spine; phones keep the spine at the left.
+      ASSET SLOTS: each <figure class="art" data-asset="hcd-stop-N.jpg"> holds a Linkroot line drawing; swap in a photo there if a source grants permission.
+    */
+    :root {
+      color-scheme: light;
+      --ink0: #eee6d7; --ink2: #f6f1e7; --card: #fbf8f2; --line: #d6cab5; --edge: #a89c86;
+      --head: #14120e; --body: #33302a; --soft: #5c564c; --clay: #c8643f;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; background: var(--ink0); }
+    body { margin: 0; color: var(--body); font: 400 1.0625rem/1.6 "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased;
+      background: linear-gradient(rgba(238, 230, 215, .86), rgba(238, 230, 215, .86)), url("../assets/limestone.jpg") 0 0 / 1400px auto repeat, var(--ink0); }
+    a { color: var(--head); text-decoration-color: var(--clay); text-decoration-thickness: 1.5px; text-underline-offset: .2em; }
+    :focus-visible { outline: 2px solid var(--clay); outline-offset: 4px; border-radius: 4px; }
+    .skip { position: absolute; left: -999px; top: 0; background: var(--head); color: #f5f1ea; padding: .5rem 1rem; z-index: 50; }
+    .skip:focus { left: 1rem; top: 1rem; }
+    .wrap { max-width: 64rem; margin: 0 auto; padding: 0 max(4vw, 1rem); }
+    h1, h3 { font-family: "Newsreader", Georgia, serif; color: var(--head); text-wrap: balance; margin: 0; font-weight: 300; }
+    .mono { font: 400 .82rem/1.4 "DM Mono", ui-monospace, monospace; color: var(--soft); }
+
+    .top { position: sticky; top: 0; z-index: 20; background: rgba(238, 230, 215, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .top .wrap { display: flex; align-items: center; min-height: 60px; }
+    .wordmark { color: var(--head); text-decoration: none; font: 400 1.35rem/1 "Newsreader", Georgia, serif; white-space: nowrap; }
+    .logo-dot { display: inline-block; width: .17em; height: .17em; margin: 0 .07em; vertical-align: baseline; filter: brightness(.82) saturate(1.15); }
+
+    .intro { padding: clamp(2.2rem, 5vw, 3.5rem) 0 1.5rem; max-width: 46rem; }
+    h1 { font-size: clamp(2.1rem, 4.8vw, 3.3rem); line-height: 1.04; letter-spacing: -.01em; margin-bottom: 1rem; }
+    .lede { margin: 0; font-size: clamp(1.05rem, 1.6vw, 1.18rem); }
+
+    /* The six in order: a numbered row that jumps to each card */
+    .order { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+    .order::before { content: ""; position: absolute; left: calc(100% / 12); right: calc(100% / 12); top: 22px; height: 2px; background: var(--clay); opacity: .5; }
+    .order a { position: relative; display: grid; justify-items: center; gap: .5rem; text-align: center; text-decoration: none; color: var(--head); font-size: .92rem; line-height: 1.3; padding: 0 .3rem .4rem; }
+    .order b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--card); border: 1.5px solid var(--clay); font: 300 1.3rem "Newsreader", serif; transition: background .4s var(--ease); }
+    .order a:hover b, .order a:focus-visible b { background: var(--clay); }
+    @media (max-width: 720px) {
+      .order { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+      .order::before { left: 21px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; }
+      .order a { grid-template-columns: 44px minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; gap: .9rem; padding: 0; min-height: 50px; }
+    }
+
+    /* Cards beside a numbered spine; the clay line draws down the spine */
+    .list { padding: 1.5rem 0 clamp(3rem, 7vw, 5rem); }
+    .route { position: relative; }
+    .route > svg.trailline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+    .trailline .base { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .trailline .draw { fill: none; stroke: var(--clay); stroke-width: 2; stroke-linecap: round; }
+    .stops { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; position: relative; z-index: 1; }
+    .stop-row { display: grid; grid-template-columns: 64px minmax(0, 52rem); column-gap: 1.25rem; align-items: start; }
+    .marker { margin-top: 1.1rem; justify-self: center; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink0); border: 1.5px solid var(--clay); font: 300 1.6rem "Newsreader", serif; color: var(--head); transition: background .5s var(--ease), box-shadow .6s var(--ease); }
+    .stop-row.lit .marker { box-shadow: 0 0 0 7px rgba(200, 100, 63, .16); }
+    @media (max-width: 640px) { .stop-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: .75rem; } .marker { width: 40px; height: 40px; font-size: 1.25rem; margin-top: .7rem; } }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 200px minmax(0, 1fr); transition: border-color .5s var(--ease); }
+    .stop-row:hover .card { border-color: var(--clay); }
+    .art { margin: 0; position: relative; background: var(--ink2); border-right: 1px solid var(--line); display: grid; place-items: center; overflow: hidden; }
+    .art::before { content: ""; position: absolute; inset: 0; background: url("../assets/limestone.jpg") center / cover; opacity: .2; }
+    .art svg { position: relative; width: 92%; height: auto; }
+    @media (max-width: 760px) { .card { grid-template-columns: minmax(0, 1fr); } .art { aspect-ratio: 3 / 1; border-right: 0; border-bottom: 1px solid var(--line); } .art svg { width: auto; height: 90%; } }
+    .art .k { fill: none; stroke: #33302a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    .art .c { fill: none; stroke: var(--clay); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .art .cf { fill: var(--clay); } .art .kf { fill: #33302a; }
+    .art .d { fill: none; stroke: var(--clay); stroke-width: 1.8; stroke-dasharray: 2 6; stroke-linecap: round; }
+    .body { padding: clamp(1rem, 2.4vw, 1.4rem); display: grid; gap: .55rem; }
+    .kind { margin: 0; display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center; }
+    .tag { font: 400 .76rem/1.3 "DM Mono", monospace; color: var(--head); border: 1px solid var(--clay); border-radius: 999px; padding: .2rem .65rem; white-space: nowrap; }
+    .step { margin: 0; font-weight: 700; color: var(--head); font-size: .95rem; }
+    .card h3 { font-size: clamp(1.3rem, 2.2vw, 1.55rem); line-height: 1.15; }
+    .card h3 a { text-decoration: none; background: linear-gradient(var(--clay), var(--clay)) 0 100% / 100% 1.5px no-repeat; }
+    .card h3 a:hover, .card h3 a:focus-visible { background-size: 100% 3px; }
+    .ext { font-family: "DM Sans", sans-serif; font-size: .75em; color: var(--clay); margin-left: .2em; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: .3rem; }
+    @media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+    .pair b { display: block; font: 400 .78rem "DM Mono", monospace; color: var(--soft); margin-bottom: .2rem; }
+    .pair p { margin: 0; font-size: .98rem; }
+    .why { padding: .75rem .9rem; background: var(--ink0); border-radius: 4px 12px 12px 4px; border-left: 3px solid var(--clay); }
+    .why p { color: var(--head); }
+    .note { margin: .1rem 0 0; font-size: .92rem; color: var(--soft); }
+
+    .pdf { display: inline-block; margin: 0 0 1.5rem; padding: .6rem 1rem; border: 1px solid var(--head); border-radius: 2px; color: var(--head); font-weight: 500; text-decoration: none; }
+    .pdf:hover, .pdf:focus-visible { background: var(--head); color: var(--card); }
+    .fine { border-top: 1px solid var(--line); padding: 1.5rem 0 0; margin: 0; max-width: 46rem; color: var(--soft); font-size: .92rem; }
+    footer { background: #e3d9c7; margin-top: 3rem; padding: 1.8rem 0 2.2rem; font-size: .9rem; border-top: 3px solid var(--clay); color: var(--soft); }
+
+    .motion [data-r] { opacity: 0; transform: translateY(20px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+    .motion [data-r].in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#list">Skip to the readings</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="wordmark" href="../" aria-label="Linkroot Studio, home">Linkroot<img class="logo-dot" src="../assets/logo-dot.png" alt="" width="160" height="160">Studio</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <section class="intro" aria-labelledby="title">
+        <h1 id="title">Human-centered design for state public services</h1>
+        <p class="lede">Human-centered design (HCD) starts with the people who use or deliver a service: How do they experience it today? From there, a team tests small, low-cost versions of a fix before committing to one. The 6 readings below are listed in the order I recommend reading them.</p>
+      </section>
+      <nav aria-label="The six readings">
+        <ol class="order"><li><a href="#r1"><b>1</b><span>What HCD looks like</span></a></li><li><a href="#r2"><b>2</b><span>Why an agency adopts it</span></a></li><li><a href="#r3"><b>3</b><span>Inside an agency</span></a></li><li><a href="#r4"><b>4</b><span>Linking it to planning</span></a></li><li><a href="#r5"><b>5</b><span>Tools to try it</span></a></li><li><a href="#r6"><b>6</b><span>Using it with new technology</span></a></li></ol>
+      </nav>
+
+      <section class="list" id="list" aria-label="Readings">
+        <div class="route" id="route-map">
+          <svg class="trailline" aria-hidden="true" focusable="false"></svg>
+          <ol class="stops">
+            <li class="stop-row" id="r1" data-r>
+              <span class="marker" aria-hidden="true">1</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-1.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: a staff member with a clipboard watches residents queue at a testing tent">
+                    <path class="k" d="M128 92l30-44 30 44zM140 92V74h36v18M120 92h86"/>
+                    <path class="c" d="M151 48v-10l14 5-14 5"/>
+                    <circle class="k" cx="104" cy="64" r="7"/><path class="k" d="M92 92c1-12 6-17 12-17s11 5 12 17"/>
+                    <circle class="k" cx="80" cy="66" r="6"/><path class="k" d="M70 92c1-10 5-14 10-14s9 4 10 14"/>
+                    <circle class="k" cx="214" cy="68" r="6"/><path class="k" d="M205 92c1-10 4-13 9-13s8 3 9 13"/>
+                    <circle class="c" cx="38" cy="54" r="9"/><path class="c" d="M22 98c1-17 8-24 16-24s15 7 16 24"/><rect class="c" x="44" y="72" width="12" height="16" rx="2"/>
+                    <path class="d" d="M48 52c20-14 40-12 54 6"/>
+                    <path class="k" d="M14 104h212" opacity=".5"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Story</span><span class="mono">d.school · March 2025</span></p>
+                  <p class="step">1. What HCD looks like</p>
+                  <h3><a href="https://dschool.stanford.edu/stories/city-services-human-centered-design">Transforming City Services Through Human-Centered Design<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <div class="pair">
+                    <div><b>What happened</b><p>In El Paso, residents were pulling into COVID testing sites and leaving without getting tested. City staff spent time watching the sites, then asked people why they left: The setup felt intimidating. The city changed the signs and traffic flow, and more people got tested.</p></div>
+                    <div class="why"><b>Why it matters</b><p>This fix came from observing a site in person. Any service counter, call line or online form can be observed the same way before a redesign starts.</p></div>
+                  </div>
+                  
+                </div>
+              </article>
+            </li>
+            <li class="stop-row" id="r2" data-r>
+              <span class="marker" aria-hidden="true">2</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-2.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: a city hall with a team in front and a circular improvement arrow above">
+                    <path class="k" d="M70 52h100L120 26zM76 56h88M82 60v34M102 60v34M138 60v34M158 60v34M70 98h100M64 104h112"/>
+                    <path class="c" d="M180 30a18 18 0 1 1-6-13"/><path class="c" d="M168 10l7 7-9 3"/>
+                    <circle class="c" cx="40" cy="80" r="6"/><path class="c" d="M30 104c1-11 5-15 10-15s9 4 10 15"/>
+                    <circle class="k" cx="200" cy="80" r="6"/><path class="k" d="M190 104c1-11 5-15 10-15s9 4 10 15"/>
+                    <circle class="k" cx="220" cy="84" r="5"/><path class="k" d="M212 104c1-9 4-12 8-12s7 3 8 12"/>
+                    <path class="k" d="M10 112h220" opacity=".5"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Interview</span><span class="mono">Design in Action · 2021</span></p>
+                  <p class="step">2. Why an agency adopts it</p>
+                  <h3><a href="https://designinaction.stanford.edu/el-paso">How Human-Centered Design Helped El Paso&#x27;s Local Government<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <div class="pair">
+                    <div><b>What happened</b><p>2 city leads trained 24 staff across departments and added HCD to their existing Lean Six Sigma program (a process improvement method). When the team interviewed lifeguards, they learned lifeguards wanted to be treated as first responders rather than “pool babysitters.” The city updated its recruiting to match.</p></div>
+                    <div class="why"><b>Why it matters</b><p>HCD can work inside a process improvement program an agency already runs. The same interview question applies to any role that is hard to fill.</p></div>
+                  </div>
+                  
+                </div>
+              </article>
+            </li>
+            <li class="stop-row" id="r3" data-r>
+              <span class="marker" aria-hidden="true">3</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-3.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: a process map of four steps, with duplicate paperwork highlighted under a magnifying glass">
+                    <rect class="k" x="14" y="44" width="38" height="26" rx="4"/><rect class="k" x="72" y="44" width="38" height="26" rx="4"/><rect class="k" x="130" y="44" width="38" height="26" rx="4"/><rect class="k" x="188" y="44" width="38" height="26" rx="4"/>
+                    <path class="k" d="M52 57h14M62 53l4 4-4 4M110 57h14M120 53l4 4-4 4M168 57h14M178 53l4 4-4 4"/>
+                    <path class="c" d="M78 86h22v26H78zM84 80h22v26M140 86h22v26h-22zM146 80h22v26"/>
+                    <path class="k" d="M83 94h12M83 100h8M145 94h12M145 100h8"/>
+                    <circle class="c" cx="196" cy="100" r="13"/><path class="c" d="M205 109l12 12"/>
+                    <path class="d" d="M89 72v6M151 72v6"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Case study</span><span class="mono">d.school</span></p>
+                  <p class="step">3. Inside an agency</p>
+                  <h3>Designing from Understanding: How a Public-Sector IT Team Tackled a Complex Human Services Challenge</h3>
+                  <div class="pair">
+                    <div><b>What happened</b><p>New compliance rules landed on a public-sector IT team. Before proposing any tool, the team spent 3 months mapping the workflow and interviewing social workers. The biggest burden turned out to be duplicate paperwork, and 1 fix used a rule flexibility that was already on the books.</p></div>
+                    <div class="why"><b>Why it matters</b><p>Frontline staff are users too. Mapping their work from start to finish surfaced fixes that required no new spending.</p></div>
+                  </div>
+                  
+                </div>
+              </article>
+            </li>
+            <li class="stop-row" id="r4" data-r>
+              <span class="marker" aria-hidden="true">4</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-4.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: a compass and a target joined by a path to a person">
+                    <circle class="k" cx="62" cy="64" r="34"/><circle class="k" cx="62" cy="64" r="3"/><path class="c" d="M62 34l8 30-8 30-8-30z"/><path class="kf" d="M62 64l8 0-8 30-8-30z" opacity=".9"/>
+                    <text x="58" y="24" style="font:500 11px 'DM Mono',monospace;fill:#33302a">N</text>
+                    <circle class="k" cx="182" cy="50" r="22"/><circle class="k" cx="182" cy="50" r="13"/><circle class="cf" cx="182" cy="50" r="5"/>
+                    <path class="d" d="M100 72c30 10 50 20 70 34"/>
+                    <circle class="c" cx="186" cy="100" r="6"/><path class="c" d="M176 126c1-11 5-15 10-15s9 4 10 15"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Essay</span><span class="mono">Nadia Roumani · January 2026</span></p>
+                  <p class="step">4. Linking it to planning</p>
+                  <h3><a href="https://medium.com/stanford-d-school/why-strategy-and-human-centered-design-belong-together-fe81b8c94fef">Why Strategy and Human-Centered Design Belong Together<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <div class="pair">
+                    <div><b>The argument</b><p>Strategy defines what you are trying to change and for whom. HCD tests whether that assumption holds up with real people. Roumani makes the case that the 2 work best together.</p></div>
+                    <div class="why"><b>Why it matters</b><p>A broad audience like “the public” is hard to test. A specific outcome is testable (ex: “first-time applicants can finish the form without calling for help”).</p></div>
+                  </div>
+                  
+                </div>
+              </article>
+            </li>
+            <li class="stop-row" id="r5" data-r>
+              <span class="marker" aria-hidden="true">5</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-5.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: an open workbook with sticky notes and a pencil">
+                    <path class="k" d="M30 30c22-6 44-6 66 6v78c-22-12-44-12-66-6zM96 36c22-12 44-12 66-6v78c-22-6-44-6-66 6"/>
+                    <path class="k" d="M42 50h40M42 62h40M42 74h30M108 50h40M108 62h28" opacity=".7"/>
+                    <rect class="cf" x="176" y="34" width="26" height="26" rx="2" opacity=".85"/><rect class="c" x="206" y="44" width="24" height="24" rx="2"/><rect class="c" x="182" y="66" width="24" height="24" rx="2"/>
+                    <path class="k" d="M118 108l60-34 8 8-60 34-12 4z"/><path class="c" d="M172 77l8 8"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Workbook</span><span class="mono">Thomas Both and Nadia Roumani, d.school</span></p>
+                  <p class="step">5. Tools to try it</p>
+                  <h3>Design in Local Government, Day 2 workbook</h3>
+                  <div class="pair">
+                    <div><b>What's inside</b><p>Worksheets for a 1-page strategy snapshot, an interview guide, empathy probes (simple activities like card sorts and journey maps) and a prototype plan.</p></div>
+                    <div class="why"><b>Why it matters</b><p>A paper mock-up of a form or a walk-through at 1 office can show what works within a few days, before an agency spends money statewide.</p></div>
+                  </div>
+                  <p class="note">This workbook is handed out in the d.school's <a href="https://dschool.stanford.edu/events/design-local-government">Human-Centered Design for Local Government workshop<span class="ext" aria-hidden="true">↗</span></a>.</p>
+                </div>
+              </article>
+            </li>
+            <li class="stop-row" id="r6" data-r>
+              <span class="marker" aria-hidden="true">6</span>
+              <article class="card">
+                <figure class="art" data-asset="hcd-stop-6.jpg">
+                  <svg viewBox="0 0 240 135" role="img" aria-label="Line drawing: a person at the center of the picture, with a small AI chip off to the side behind a question mark">
+                    <circle class="c" cx="96" cy="66" r="44" opacity=".35"/>
+                    <circle class="c" cx="96" cy="50" r="12"/><path class="c" d="M74 98c2-20 11-28 22-28s20 8 22 28"/>
+                    <rect class="k" x="176" y="52" width="32" height="32" rx="4"/><rect class="k" x="186" y="62" width="12" height="12" rx="1"/>
+                    <path class="k" d="M184 52v-7M192 52v-7M200 52v-7M184 84v7M192 84v7M200 84v7M176 60h-7M176 68h-7M176 76h-7M208 60h7M208 68h7M208 76h7"/>
+                    <path class="d" d="M142 70h22"/>
+                    <path class="k" d="M146 34c0-8 14-8 14 0 0 6-7 6-7 12M153 52v1"/>
+                  </svg>
+                </figure>
+                <div class="body">
+                  <p class="kind"><span class="tag">Story</span><span class="mono">d.school · September 2025</span></p>
+                  <p class="step">6. Using it with new technology</p>
+                  <h3><a href="https://dschool.stanford.edu/stories/designing-human-centered-ai-for-social-impact-using-ai-to-serve-the-public-good-part-one">Designing Human-Centered AI for Social Impact, Part One<span class="ext" aria-hidden="true">↗</span></a></h3>
+                  <div class="pair">
+                    <div><b>What happened</b><p>In this d.school program, leaders first had to name who they serve and show a need they had tested with those people. Only then did the group discuss AI tools or vendors.</p></div>
+                    <div class="why"><b>Why it matters</b><p>Before buying any software or AI tool, an agency should be able to answer: What need does this meet, and how do we know? A tool that goes unused wastes budget and can cost public trust.</p></div>
+                  </div>
+                  
+                </div>
+              </article>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <p><a class="pdf" href="hcd-quick-reference.pdf" target="_blank" rel="noopener">Download the PDF</a></p>
+      <p class="fine">All 6 readings come from the workshop and from the Stanford d.school.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© 2026 Linkroot LLC, Florida</div>
+  </footer>
+
+  <script>
+  {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("motion");
+      const revealer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); revealer.unobserve(en.target); } });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      document.querySelectorAll("[data-r]").forEach(function (el) { revealer.observe(el); });
+    }
+
+    // One clay line down the numbered spine, drawn as you scroll; each number lights as the line reaches it.
+    const NS = "http://www.w3.org/2000/svg";
+    const route = document.getElementById("route-map");
+    const svg = route.querySelector(".trailline");
+    const rows = Array.from(route.querySelectorAll(".stop-row"));
+    let drawPath = null, len = 0, ys = [], raf = 0, tip = 0;
+
+    function build() {
+      svg.textContent = "";
+      const W = route.clientWidth, H = route.clientHeight;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      // Layout positions (offsets), so the fade-in movement doesn't shift the line.
+      const at = function (el) {
+        let x = el.offsetWidth / 2, y = el.offsetHeight / 2, e = el;
+        while (e && e !== route) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
+        return { x: x, y: y };
+      };
+      const pts = [];
+      ys = [];
+      rows.forEach(function (r) {
+        const p = at(r.querySelector(".marker"));
+        if (!pts.length) pts.push({ x: p.x, y: 0 });
+        pts.push(p); ys.push(p.y);
+      });
+      const amp = W < 640 ? 3 : 6;
+      let d = "M" + pts[0].x.toFixed(1) + " 0";
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], b = pts[i + 1], s = (i % 2 ? 1 : -1) * amp;
+        d += " C" + [a.x + s, a.y + (b.y - a.y) / 3, b.x + s, b.y - (b.y - a.y) / 3, b.x, b.y].map(function (v) { return v.toFixed(1); }).join(" ");
+      }
+      const base = document.createElementNS(NS, "path");
+      base.setAttribute("d", d); base.setAttribute("class", "base");
+      drawPath = document.createElementNS(NS, "path");
+      drawPath.setAttribute("d", d); drawPath.setAttribute("class", "draw");
+      svg.appendChild(base); svg.appendChild(drawPath);
+      len = drawPath.getTotalLength();
+      drawPath.style.strokeDasharray = len + " " + (len + 4);
+      paint(true);
+    }
+    function target() {
+      if (calm) return 1;
+      const rb = route.getBoundingClientRect();
+      const last = ys.length ? ys[ys.length - 1] : rb.height;
+      return Math.min(1, Math.max(0, (window.innerHeight * 0.62 - rb.top) / last));
+    }
+    function paint(jump) {
+      if (!drawPath) return;
+      const t = target();
+      tip = jump ? t : tip + (t - tip) * 0.12;
+      drawPath.style.strokeDashoffset = (len * (1 - tip)).toFixed(1);
+      const last = ys[ys.length - 1] || 1;
+      rows.forEach(function (r, i) { r.classList.toggle("lit", tip * last >= ys[i] - 4); });
+      if (!jump && Math.abs(t - tip) > 0.001) raf = requestAnimationFrame(function () { paint(false); }); else raf = 0;
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(function () { paint(false); }); }
+    function rebuild() { try { build(); } catch (err) { svg.textContent = ""; drawPath = null; } }
+    let rt = 0;
+    const sizer = new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(rebuild, 150); });
+    sizer.observe(route);
+    window.addEventListener("scroll", kick, { passive: true });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(rebuild);
+  }
+  </script>
+</body>
+</html>

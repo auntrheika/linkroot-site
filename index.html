@@ -211,6 +211,8 @@
     .wip-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
     .wip-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name tag" "what tag"; column-gap: 1.25rem; row-gap: .15rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); }
     .wip-name { grid-area: name; font: 400 1.2rem/1.25 "Newsreader", Georgia, serif; color: var(--head); }
+    .wip-name a { color: inherit; text-decoration-color: var(--clay); text-underline-offset: 3px; }
+    .wip-name a:hover { color: var(--clay); }
     .wip-what { grid-area: what; color: var(--soft); font-size: .95rem; }
     .wip-list .tag { grid-area: tag; white-space: nowrap; }
     @media (max-width: 560px) { .wip-list li { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tag" "name" "what"; row-gap: .4rem; } }
@@ -426,7 +428,7 @@
             <ul class="wip-list">
               <li><span class="wip-name">Native Plants Feed Florida's Wildlife</span><span class="wip-what">Interpretive panel for Hernando Audubon (Chinsegut Conservation Center)</span><span class="tag">In progress</span></li>
               <li><span class="wip-name">AI safety explainer</span><span class="wip-what">An AI safety topic for a general audience</span><span class="tag">Coming soon</span></li>
-              <li><span class="wip-name">Human-centered design for public services</span><span class="wip-what">Resource list and infographic from my workshop</span><span class="tag">Coming soon</span></li>
+              <li><span class="wip-name"><a href="hcd-quick-reference/">Human-centered design for public services</a></span><span class="wip-what">Free quick reference from my workshop: 6 readings and a PDF</span><span class="tag">Free resource</span></li>
             </ul>
             <p class="wip-ask">Want to see examples sooner? <a href="#contact">Ask me</a> and I'll share what I can.</p>
           </div>

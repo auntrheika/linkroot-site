@@ -203,6 +203,14 @@
     .more-work { margin: 2rem 0 0; }
 
     /* In-progress version of the work section: one panel with a quiet clay stripe along the top */
+    .cred { max-width: 40rem; margin: 1.6rem 0 0; font-size: .98rem; color: var(--soft); }
+    .proof { display: block; max-width: 52rem; margin: 0 0 2rem; padding: clamp(1.4rem, 3.5vw, 2.2rem); border: 1px solid var(--edge); border-radius: 18px; background: var(--ink2); color: inherit; text-decoration: none; transition: border-color .2s; }
+    .proof:hover, .proof:focus-visible { border-color: var(--clay); }
+    .proof .label { display: block; margin-bottom: .5rem; }
+    .proof-name { display: block; font: 300 clamp(1.6rem, 3vw, 2.1rem)/1.15 "Newsreader", Georgia, serif; color: var(--head); margin-bottom: .4rem; }
+    .proof-what { display: block; color: var(--soft); margin-bottom: 1rem; }
+    .proof-go { color: var(--accent); font-weight: 500; }
+    .alt a:not(.btn):not(.proof), .alt .proof-go { color: #cf9981; }
     .wip { max-width: 52rem; border: 1px dashed var(--edge); border-radius: 18px; overflow: hidden; background: var(--ink2); }
     .wip-band { height: 10px; background: repeating-linear-gradient(-45deg, var(--clay) 0 12px, transparent 12px 24px); opacity: .55; }
     .wip-body { padding: clamp(1.4rem, 3.5vw, 2.4rem); }
@@ -316,7 +324,6 @@
         <a class="btn talk" href="#contact">Let's talk</a>
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span></span></button>
         <ul id="nav-list">
-          <li><a href="#services">What I do</a></li>
           <li><a href="#deliverables">Who I serve</a></li>
           <li><a href="#work">Past work</a></li>
           <li><a href="#process">Process</a></li>
@@ -337,39 +344,16 @@
           <a class="btn primary" href="#contact">Start a project <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="#deliverables">See what I make</a>
         </div>
+        <p class="cred" data-h style="--i:2">11 years in public education and state government publications, including work at the Florida Fish and Wildlife Conservation Commission (FWC), and a master's in education.</p>
       </div>
       <span class="scroll-cue" aria-hidden="true">Scroll</span>
     </div>
 
-    <section class="band" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <h2 id="services-title" data-f>What do I do?</h2>
-        <ul class="marks">
-          <li data-r style="--i:0">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><circle cx="42" cy="50" r="9"/><circle cx="78" cy="50" r="9"/><path d="M26 84c2-12 10-18 16-18s14 6 16 18M62 84c2-12 10-18 16-18s14 6 16 18"/></g><circle cx="60" cy="32" r="5" fill="#a8604a"/></g></svg>
-            <h3>Audience research</h3>
-          </li>
-          <li data-r style="--i:1">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><path d="M30 40h44a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H50l-12 10v-10h-8a6 6 0 0 1-6-6V46a6 6 0 0 1 6-6z"/><path d="M40 52h24M40 60h16"/></g><circle cx="88" cy="38" r="5" fill="#a8604a"/></g></svg>
-            <h3>Science communication and outreach</h3>
-          </li>
-          <li data-r style="--i:2">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><rect x="28" y="34" width="64" height="38" rx="4"/><path d="M46 72v20M74 72v20M38 46c6-6 12 6 18 0M38 58h28"/></g><circle cx="80" cy="50" r="5" fill="#a8604a"/></g></svg>
-            <h3>Interpretive and visual design</h3>
-          </li>
-          <li data-r style="--i:3">
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="ring" cx="60" cy="60" r="56"/><g class="art"><g fill="none" stroke="#cf9981" stroke-width="2.5" stroke-linecap="round"><path d="M60 30v14M60 76v14M30 60h14M76 60h14M40 40l9 9M71 71l9 9M80 40l-9 9M49 71l-9 9"/><circle cx="60" cy="60" r="10"/></g><circle cx="60" cy="60" r="4" fill="#a8604a"/></g></svg>
-            <h3>Learning design and AI literacy</h3>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <!-- DRAFT (Dec 8): three audience groups Marissa picked. AI safety sits inside research and mission-driven groups. Wording for Marissa to confirm. -->
-    <section class="band alt" id="deliverables" aria-labelledby="deliverables-title">
+    <section class="band" id="deliverables" aria-labelledby="deliverables-title">
       <div class="wrap">
         <h2 id="deliverables-title" data-f>Who do I serve?</h2>
-        <p class="policy-intro" data-r>I connect subject matter experts with the people their work affects.</p>
+        <p class="policy-intro" data-r>I connect subject matter experts with the people their work affects, through audience research, science communication and outreach, interpretive and visual design, and learning design and AI literacy.</p>
         <div class="aud">
           <details data-r style="--i:0">
             <summary><h3>Public agencies</h3><span class="for">State, county and city government, parks, utilities and extension offices</span></summary>
@@ -415,9 +399,15 @@
       </div>
     </section>
 
-    <section class="band" aria-labelledby="work-title">
+    <section class="band alt" aria-labelledby="work-title">
       <div class="wrap" id="work">
         <h2 id="work-title" data-f>What have I done?</h2>
+        <a class="proof" href="hcd-quick-reference/" data-r>
+          <span class="label">Free resource</span>
+          <span class="proof-name">Human-centered design for public services</span>
+          <span class="proof-what">Quick reference from my workshop: 6 readings and a PDF</span>
+          <span class="proof-go">Open the quick reference <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
         <!-- IN-PROGRESS VERSION (Dec 9): the work section shown as under construction, for Marissa to compare with the card layout. -->
         <div class="wip" data-r>
           <div class="wip-band" aria-hidden="true"></div>
@@ -428,16 +418,14 @@
             <ul class="wip-list">
               <li><span class="wip-name">Native Plants Feed Florida's Wildlife</span><span class="wip-what">Interpretive panel for Hernando Audubon (Chinsegut Conservation Center)</span><span class="tag">In progress</span></li>
               <li><span class="wip-name">AI safety explainer</span><span class="wip-what">An AI safety topic for a general audience</span><span class="tag">Coming soon</span></li>
-              <li><span class="wip-name"><a href="hcd-quick-reference/">Human-centered design for public services</a></span><span class="wip-what">Free quick reference from my workshop: 6 readings and a PDF</span><span class="tag">Free resource</span></li>
             </ul>
             <p class="wip-ask">Want to see examples sooner? <a href="#contact">Ask me</a> and I'll share what I can.</p>
           </div>
         </div>
-        <p class="before" data-r><b>Before Linkroot:</b> 11 years in public education and state government publications, including work at the Florida Fish and Wildlife Conservation Commission (FWC).</p>
       </div>
     </section>
 
-    <section class="band alt" id="process" aria-labelledby="process-title">
+    <section class="band" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <h2 id="process-title" data-f>How do I do it?</h2>
         <p class="policy-intro" data-r>I follow the Stanford d.school's design thinking process on every project.</p>
@@ -464,7 +452,7 @@
         </div>
     </template>
 
-    <section class="band" id="about" aria-labelledby="about-title">
+    <section class="band alt" id="about" aria-labelledby="about-title">
       <div class="wrap">
         <div class="about">
           <figure class="slot portrait" data-f><a href="https://www.linkedin.com/in/marissaspratt" target="_blank" rel="noopener" aria-label="Marissa Spratt on LinkedIn (opens in a new tab)"><img src="assets/portrait.jpg" alt="" width="640" height="640"></a></figure>
@@ -478,7 +466,7 @@
     </section>
 
     <!-- CONTACT FORM: opens the visitor's email app with a message to hello@linkroot.studio (GitHub Pages can't send mail itself). -->
-    <section class="band alt" id="contact" aria-labelledby="contact-title">
+    <section class="band" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title" data-f>How do we start?</h2>
         <form class="panel" id="contact-form" data-mail data-r action="mailto:hello@linkroot.studio" method="post" enctype="text/plain">
@@ -505,21 +493,6 @@
       </div>
     </section>
 
-    <!-- NEWSLETTER: for now, opens the visitor's email app with a sign-up note to hello@linkroot.studio. Swap for Substack or another service later. -->
-    <section class="band" id="newsletter" aria-labelledby="news-title">
-      <div class="wrap">
-        <h2 id="news-title" data-f>Newsletter coming soon</h2>
-        <p class="news-intro" data-r>Leave your email and I'll let you know when it launches.</p>
-        <form class="signup" id="news-form" data-mail data-r action="mailto:hello@linkroot.studio" method="post" enctype="text/plain">
-          <div class="field">
-            <label for="news-email">Email</label>
-            <input id="news-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <button class="btn primary" type="submit">Notify me</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -551,11 +524,6 @@
       if (v("organization")) lines.push("Organization: " + v("organization"));
       lines.push("", v("message"));
       openMail(cf, "Linkroot inquiry: " + v("topic"), lines);
-    });
-    const nf = document.getElementById("news-form");
-    if (nf) nf.addEventListener("submit", function (e) {
-      e.preventDefault();
-      openMail(nf, "Newsletter: please add me", ["Please add " + nf.elements.email.value.trim() + " to the Linkroot newsletter list."]);
     });
 
     // Header stays a solid bar from the top of the page down; the root starts behind it.
@@ -649,7 +617,7 @@
       const rem = parseFloat(rootCss.fontSize) || 16;
       const indent = parseFloat(rootCss.getPropertyValue("--indent")) || 64;
       const narrow = W < 700;
-      const ref = document.querySelector("#services .wrap");
+      const ref = document.querySelector("#deliverables .wrap");
       const spine = box(ref).l + (parseFloat(getComputedStyle(ref).paddingLeft) || 92) - indent / 2;
       // The wobble: two slow waves, never more than a few pixels either side of the spine.
       const A1 = narrow ? 5 : 8.5, A2 = narrow ? 2 : 3;
@@ -692,10 +660,8 @@
       pts.push(start); cut();
 
       // 2. Heading dots down the spine, through the numbered steps
-      const dServ = headDot(h("services-title"));
-      run(dServ, { from: 260 }); cut(); knot(dServ);
       const dDeliv = headDot(h("deliverables-title"));
-      run(dDeliv); cut(); knot(dDeliv);
+      run(dDeliv, { from: 260 }); cut(); knot(dDeliv);
       const dWork = headDot(h("work-title"));
       run(dWork); cut(); knot(dWork);
       const dProc = headDot(h("process-title"));
@@ -712,7 +678,7 @@
       const dPic = { x: spine, y: pb.cy };
       run(dPic); cut(); knot(dPic);
 
-      // 4. The end at "How do we start?" (the newsletter comes after, past the end of the root)
+      // 4. The end at "How do we start?"
       const dEnd = headDot(h("contact-title"));
       run(dEnd); cut();
 
